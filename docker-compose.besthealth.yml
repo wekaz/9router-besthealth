@@ -1,0 +1,23 @@
+services:
+  9router-besthealth:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: 9router-besthealth:latest
+    container_name: 9router-besthealth
+    restart: always
+    ports:
+      - "20128:20128"
+    env_file:
+      - .env
+    environment:
+      DATA_DIR: /app/data
+      PORT: "20128"
+      HOSTNAME: "0.0.0.0"
+      NODE_ENV: production
+    volumes:
+      - 9router-besthealth-data:/app/data
+
+volumes:
+  9router-besthealth-data:
+    name: 9router-besthealth-data
